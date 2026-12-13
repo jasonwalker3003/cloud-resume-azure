@@ -177,13 +177,13 @@ resource "azurerm_monitor_metric_alert" "site_down" {
   name                = "alert-${var.prefix}-site-down"
   resource_group_name = local.rg
   scopes              = [azurerm_application_insights.ai.id]
-  description         = "An uptime check failed or the API threw an error"
+  description         = "A request failed: the uptime check or the visitor API returned an error. Ignores host-internal exceptions (instance recycles)."
   severity            = 1
   frequency           = "PT5M"
   window_size         = "PT5M"
   criteria {
     metric_namespace = "Microsoft.Insights/components"
-    metric_name      = "exceptions/count"
+    metric_name      = "requests/failed"
     aggregation      = "Count"
     operator         = "GreaterThan"
     threshold        = 0
